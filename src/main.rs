@@ -1,0 +1,18 @@
+use std::{fs, path::Path};
+
+mod day_one;
+mod day_three;
+mod day_two;
+
+pub(crate) fn read_file(path: impl AsRef<Path>) -> String {
+    fs::read_to_string(path).unwrap()
+}
+
+fn main() {
+    day_one::part_one();
+    day_one::part_two();
+    day_two::part_one();
+    day_two::part_two();
+    day_three::part_one();
+    day_three::part_two();
+}
