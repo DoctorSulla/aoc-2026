@@ -158,23 +158,23 @@ pub fn part_two() {
 }
 
 fn do_work(barcode: Vec<char>) -> usize {
-    for i in 1..barcode.len() {
+    for i in 1..=barcode.len() {
         let mut valid = true;
-        //println!("Step = {i}");
-        for j in 0..=i {
-            let iter = barcode.clone().into_iter().skip(j).step_by(i);
-            let chars: Vec<char> = iter.collect();
-            //println!("{chars:?}");
-            if chars
-                .into_iter()
-                .filter(|v| *v != '?')
+        for j in 0..i {
+            if barcode
+                .clone()
+                .iter()
+                .skip(j)
+                .step_by(i)
+                .filter(|v| **v != '?')
                 .sorted()
                 .dedup()
-                .collect::<Vec<char>>()
+                .collect::<Vec<&char>>()
                 .len()
                 > 1
             {
                 valid = false;
+                break;
             }
         }
         if valid {
