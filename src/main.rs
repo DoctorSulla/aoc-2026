@@ -1,5 +1,6 @@
 use std::{fs, path::Path};
 
+mod day_five;
 mod day_four;
 mod day_one;
 mod day_three;
@@ -18,4 +19,6 @@ fn main() {
     day_three::part_two();
     day_four::part_one();
     day_four::part_two();
+    day_five::part_one();
+    day_five::part_two();
 }
