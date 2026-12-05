@@ -161,17 +161,13 @@ fn do_work(barcode: Vec<char>) -> usize {
     for i in 1..=barcode.len() {
         let mut valid = true;
         for j in 0..i {
-            if barcode
+            if !barcode
                 .clone()
                 .iter()
                 .skip(j)
                 .step_by(i)
                 .filter(|v| **v != '?')
-                .sorted()
-                .dedup()
-                .collect::<Vec<&char>>()
-                .len()
-                > 1
+                .all_equal()
             {
                 valid = false;
                 break;
