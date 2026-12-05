@@ -1,4 +1,5 @@
 use crate::read_file;
+use itertools::Itertools;
 use std::collections::BTreeSet;
 
 #[derive(Debug)]
@@ -98,18 +99,6 @@ impl Iterator for GeneratePermutations {
     }
 }
 
-pub fn part_one() {
-    let file = read_file("./puzzle_inputs/day4");
-    let mut total = 0;
-    for line in file.lines() {
-        total += calculate_min_instructions(line.chars().collect());
-    }
-
-    println!("{total}");
-}
-
-pub fn part_two() {}
-
 fn calculate_min_instructions(barcode: Vec<char>) -> u64 {
     let mut set = BTreeSet::new();
 
@@ -149,6 +138,52 @@ fn test(instructions: String, barcode: &[char]) -> Option<u64> {
     Some(len)
 }
 
+pub fn part_one() {
+    let file = read_file("./puzzle_inputs/day4");
+    let mut total = 0;
+    for line in file.lines() {
+        total += calculate_min_instructions(line.chars().collect());
+    }
+
+    println!("{total}");
+}
+
+pub fn part_two() {
+    let barcode: Vec<char> = read_file("./puzzle_inputs/day4")
+        .replace("\n", "")
+        .chars()
+        .collect();
+
+    println!("{}", do_work(barcode));
+}
+
+fn do_work(barcode: Vec<char>) -> usize {
+    for i in 1..barcode.len() {
+        let mut valid = true;
+        //println!("Step = {i}");
+        for j in 0..=i {
+            let iter = barcode.clone().into_iter().skip(j).step_by(i);
+            let chars: Vec<char> = iter.collect();
+            //println!("{chars:?}");
+            if chars
+                .into_iter()
+                .filter(|v| *v != '?')
+                .sorted()
+                .dedup()
+                .collect::<Vec<char>>()
+                .len()
+                > 1
+            {
+                valid = false;
+            }
+        }
+        if valid {
+            return i;
+        }
+    }
+    panic!("No instruction found");
+}
+
 #[cfg(test)]
 mod test {
     use super::*;
@@ -169,5 +204,15 @@ mod test {
     #[test]
     fn example_four() {
         assert_eq!(calculate_min_instructions("??bg?v??".chars().collect()), 4);
+    }
+
+    #[test]
+    fn day_two_example() {
+        let num = do_work(
+            "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+                .chars()
+                .collect(),
+        );
+        assert_eq!(num, 16);
     }
 }
